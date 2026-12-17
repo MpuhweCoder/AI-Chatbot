@@ -1,0 +1,94 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "description": "User opens the conversation.",
+      "patterns": ["hi", "hello", "hey there", "good morning", "good evening", "howdy", "hi bot", "greetings", "what's up", "hello there"],
+      "responses": ["Hello! I'm Aria, your virtual assistant. How can I help you today?", "Hi there! What can I do for you?", "Hey! Ask me about orders, shipping, refunds, pricing or support."]
+    },
+    {
+      "tag": "goodbye",
+      "description": "User ends the conversation.",
+      "patterns": ["bye", "goodbye", "see you later", "see ya", "talk to you later", "i have to go", "that's all for now", "catch you later", "exit", "quit"],
+      "responses": ["Goodbye! Have a great day.", "Thanks for chatting. See you soon!", "Bye! Come back any time."]
+    },
+    {
+      "tag": "thanks",
+      "description": "User expresses gratitude.",
+      "patterns": ["thanks", "thank you", "thanks a lot", "that was helpful", "appreciate it", "great, thank you", "many thanks", "cheers", "awesome thanks"],
+      "responses": ["You're welcome!", "Happy to help!", "Anytime! Is there anything else I can do?"]
+    },
+    {
+      "tag": "about_bot",
+      "description": "User asks who or what the bot is.",
+      "patterns": ["who are you", "what are you", "what is your name", "are you a robot", "are you human", "tell me about yourself", "what can you do", "what is your purpose"],
+      "responses": ["I'm Aria, a customer-support chatbot built with Python and scikit-learn. I can help with orders, shipping, refunds, pricing, accounts and store hours."]
+    },
+    {
+      "tag": "opening_hours",
+      "description": "User asks when the business is open.",
+      "patterns": ["what are your opening hours", "when are you open", "what time do you close", "are you open on sunday", "business hours", "working hours", "what time do you open", "is the store open today", "support hours"],
+      "responses": ["Our support team is available Monday to Friday, 9:00-18:00, and Saturday 10:00-14:00 (local time). We're closed on Sundays."]
+    },
+    {
+      "tag": "pricing",
+      "description": "User asks about plans, prices or costs.",
+      "patterns": ["how much does it cost", "what are your prices", "pricing plans", "is there a free plan", "do you have a free trial", "free version available", "how much is the subscription", "what is the price", "do you have discounts", "cost of premium", "tell me about your plans"],
+      "responses": ["We offer three plans: Free ($0), Pro ($12/month) and Business ($39/month). Annual billing saves 20%. Visit the Pricing page for a full comparison."]
+    },
+    {
+      "tag": "order_status",
+      "description": "User wants to track an order. Sets context so the next message can supply the order number.",
+      "patterns": ["where is my order", "track my order", "order status", "has my order shipped", "i want to check my order", "when will my package arrive", "track package", "what is the status of my order", "my order has not arrived"],
+      "responses": ["Happy to check on that. Please send me your order number (for example, 48213)."],
+      "context_set": "awaiting_order_id"
+    },
+    {
+      "tag": "order_id_provided",
+      "description": "User supplies an order number. Only active in the awaiting_order_id context.",
+      "patterns": ["my order number is 12345", "order 48213", "it is 99871", "the id is 55120", "order id 70001", "12345"],
+      "responses": ["Thanks! I found order {order_id}: it has shipped and should arrive within 2-4 business days. A tracking link was emailed to you."],
+      "context_filter": "awaiting_order_id"
+    },
+    {
+      "tag": "shipping",
+      "description": "User asks about delivery options and times.",
+      "patterns": ["how long does shipping take", "do you ship internationally", "shipping cost", "delivery options", "how much is delivery", "do you offer express shipping", "delivery time", "free shipping"],
+      "responses": ["Standard shipping takes 3-5 business days ($4.99, free over $50). Express takes 1-2 business days ($14.99). We ship to 40+ countries; international delivery takes 7-14 days."]
+    },
+    {
+      "tag": "refund",
+      "description": "User asks about returns and refunds.",
+      "patterns": ["i want a refund", "how do i return an item", "return policy", "can i get my money back", "refund policy", "i want to return my purchase", "how long do refunds take", "money back guarantee"],
+      "responses": ["You can return any item within 30 days for a full refund. Start a return from 'My Orders'. Refunds reach your original payment method in 5-7 business days after we receive the item."]
+    },
+    {
+      "tag": "account_help",
+      "description": "User needs help with login, password or account settings.",
+      "patterns": ["i forgot my password", "reset my password", "i cannot log in", "how do i change my email", "update account details", "delete my account", "login problem", "unable to sign in", "how to create an account"],
+      "responses": ["For account issues, click 'Forgot password' on the login page and follow the emailed link. To change your email or delete your account, go to Settings > Account."]
+    },
+    {
+      "tag": "payment_methods",
+      "description": "User asks which payment methods are accepted.",
+      "patterns": ["what payment methods do you accept", "can i pay with paypal", "do you take credit cards", "accepted payment options", "can i pay by bank transfer", "do you accept apple pay", "how can i pay"],
+      "responses": ["We accept Visa, Mastercard, American Express, PayPal, Apple Pay and Google Pay. Bank transfer is available for Business plans."]
+    },
+    {
+      "tag": "contact_human",
+      "description": "User asks to speak to a person.",
+      "patterns": ["talk to a human", "i want to speak to an agent", "connect me to support", "customer service number", "contact support", "can i speak with a person", "human agent please", "email address for support"],
+      "responses": ["I'll connect you with a human. You can also email support@example.com or call +1-555-0100 during opening hours."]
+    },
+    {
+      "tag": "complaint",
+      "description": "User reports a problem or expresses frustration.",
+      "patterns": ["i am not happy with the service", "this is unacceptable", "i have a complaint", "my product is broken", "i received a damaged item", "terrible experience", "i am very disappointed", "wrong item delivered"],
+      "responses": ["I'm sorry about that experience. Please share your order number and a short description, and I'll escalate it to our support team right away."]
+    }
+  ],
+  "fallback_responses": [
+    "Sorry, I didn't quite understand that. Could you rephrase? I can help with orders, shipping, refunds, pricing, accounts and payments.",
+    "I'm not sure how to help with that yet. Try asking about orders, refunds, shipping or pricing, or type 'human' to reach an agent."
+  ]
+}
